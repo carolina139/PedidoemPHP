@@ -58,6 +58,7 @@
       <?php
       if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
+        /* ENTRADA DE DADOS */
         $nome = $_POST['nome'];
         $sabor = $_POST['sabor'];
         $borda = $_POST['borda'] ?? "Não";
@@ -65,6 +66,7 @@
 
         $total = 0;
 
+        /* VALOR DA PIZZA */
         switch ($sabor) {
           case 'Mussarela (R$ 50,00)':
             $total = 50;
@@ -77,10 +79,12 @@
             break;
         }
 
+        /* BORDA (+5 no total)*/
         if ($borda == "Sim (R$ 5,00)") {
           $total += 5;
         }
 
+        /* BEBIDAS */
         foreach ($bebidas as $bebida) {
           if ($bebida == "Refrigerante (R$ 8,00)") {
             $total += 8;
@@ -91,11 +95,12 @@
           }
         }
 
+        /* SAÍDA DE DADOS */
         echo "<div class='resumo-pedido'>";
         echo "<h2>Resumo do Pedido</h2>";
         echo "<p><strong>Nome:</strong> $nome</p>";
         echo "<p><strong>Sabor:</strong> $sabor</p>";
-        echo "<p><strong>Borda recheada:</strong> " . ($borda == "Sim (R$ 5,00)" ? "Sim (R$ 5,00)" : "Não") . "</p>";
+        echo "<p><strong>Borda recheada:</strong> $borda</p>";
 
         if (empty($bebidas)) {
           echo "<p><strong>Bebidas:</strong> Nenhuma bebida selecionada</p>";
