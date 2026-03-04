@@ -39,7 +39,7 @@ body {
     padding: 45px;
     border-radius: 16px;
     width: 430px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
 }
 
 .novo-pedido h1 {
@@ -102,13 +102,13 @@ body {
     transform: translateY(-2px);
 }
 
-/* RESUMO */
+/* RESUMO DO PEDIDO*/
 .resumo-pedido {
     background-color: #f6d9b7;
     padding: 35px;
     border-radius: 16px;
     width: 380px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
 }
 
 .resumo-pedido h2 {
@@ -123,11 +123,13 @@ body {
     line-height: 1.5;
 }
 
+/* RESPONSIVO */
 @media (min-width: 578px) and (max-width: 1200px) {
-    body{
+    body {
         padding: 30px;
-         justify-content: center;
+        justify-content: center;
     }
+
     .container {
         gap: 50px;
         display: flex;
@@ -135,25 +137,31 @@ body {
         align-content: center;
         justify-content: center;
     }
-    .novo-pedido, .resumo-pedido {
+
+    .novo-pedido,
+    .resumo-pedido {
         width: 100%;
         min-width: 150px;
 
     }
 
 }
+
 @media (max-width: 577px) {
     body {
         padding: 20px;
         justify-content: center;
     }
+
     .container {
         gap: 30px;
         display: flex;
         flex-direction: column;
         align-content: center;
     }
-    .novo-pedido, .resumo-pedido {
+
+    .novo-pedido,
+    .resumo-pedido {
         width: 100%;
         min-width: 90px;
     }
